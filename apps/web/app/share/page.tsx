@@ -166,6 +166,7 @@ function ShareContent() {
           Full asset page →
         </Link>
         <button
+          type="button"
           className="button secondary"
           onClick={() => {
             if (typeof navigator !== "undefined" && navigator.clipboard) {
