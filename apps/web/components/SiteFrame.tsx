@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { BackToTop } from "./BackToTop";
 import { Footer, Header } from "./SiteChrome";
 
 export function SiteFrame({ children }: { children: ReactNode }) {
@@ -24,6 +25,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
         </div>
       </main>
       {!embedded ? <Footer /> : null}
+      {!embedded ? <BackToTop /> : null}
     </>
   );
 }
