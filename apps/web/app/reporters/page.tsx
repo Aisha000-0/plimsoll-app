@@ -29,6 +29,7 @@ import {
 } from "@/lib/reporters";
 import { useAutoRefresh, useRefreshIntervalSetting } from "@/lib/refresh-interval";
 import { RefreshControls } from "@/components/RefreshControls";
+import { useVirtualWindow } from "@/components/virtualization";
 
 type InTableSort = "name" | "stake" | "reports" | "disputes" | "reputation" | "updated";
 
@@ -115,13 +116,36 @@ function ReporterTable({ group, now }: { group: ReporterGroup; now: number }) {
       a.address.localeCompare(b.address) * sign
     );
   });
+  const virtual = useVirtualWindow(rows.length, 56);
+  const windowed = rows.length > 80;
+  const first = windowed ? virtual.range.start : 0;
+  const last = windowed ? virtual.range.end : rows.length;
+  const visibleRows = rows.slice(first, last);
+  const columns = hasExtended ? 7 : 3;
 
   return (
-    <div className="table-wrap">
-      <table>
+    <div
+      ref={virtual.ref}
+      className={`table-wrap${windowed ? " virtualized-scroll virtualized-table" : ""}`}
+      onScroll={windowed ? virtual.onScroll : undefined}
+      onFocusCapture={
+        windowed
+          ? (event) => {
+              if (event.target instanceof Element && event.target.closest("tbody")) {
+                virtual.onFocusCapture();
+              }
+            }
+          : undefined
+      }
+      onBlurCapture={windowed ? virtual.onBlurCapture : undefined}
+    >
+      <table aria-rowcount={windowed ? rows.length + 1 : undefined}>
         <caption className="sr-only">
           Registered {group.heading.toLowerCase()}, with their Stellar account and the last update
           to their entry
+          {windowed
+            ? `. Showing rows ${first + 1}–${last} of ${rows.length}; keyboard focus exposes all rows.`
+            : "."}
         </caption>
         <thead>
           <tr>
@@ -170,10 +194,19 @@ function ReporterTable({ group, now }: { group: ReporterGroup; now: number }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((reporter) => {
+          {windowed && virtual.range.top > 0 ? (
+            <tr aria-hidden="true">
+              <td colSpan={columns} style={{ height: virtual.range.top, padding: 0, border: 0 }} />
+            </tr>
+          ) : null}
+          {visibleRows.map((reporter, index) => {
             const at = updatedAt(reporter.updated_at);
             return (
-              <tr key={reporter.address}>
+              <tr
+                key={reporter.address}
+                aria-rowindex={windowed ? first + index + 2 : undefined}
+                className={windowed ? "virtualized-reporter-row" : undefined}
+              >
                 <td>
                   <Link href={reporterHref(reporter.address)}>
                     {reporter.name || shortAddress(reporter.address, 6)}
@@ -189,11 +222,7 @@ function ReporterTable({ group, now }: { group: ReporterGroup; now: number }) {
                   >
                     {shortAddress(reporter.address, 8)}
                   </a>{" "}
-                  <CopyButton
-                    value={reporter.address}
-                    label="reporter address"
-                    variant="icon"
-                  />
+                  <CopyButton value={reporter.address} label="reporter address" variant="icon" />
                 </td>
                 {hasExtended ? (
                   <>
@@ -221,6 +250,14 @@ function ReporterTable({ group, now }: { group: ReporterGroup; now: number }) {
               </tr>
             );
           })}
+          {windowed && virtual.range.bottom > 0 ? (
+            <tr aria-hidden="true">
+              <td
+                colSpan={columns}
+                style={{ height: virtual.range.bottom, padding: 0, border: 0 }}
+              />
+            </tr>
+          ) : null}
         </tbody>
       </table>
     </div>
