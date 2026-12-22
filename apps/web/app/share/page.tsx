@@ -5,6 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ago, bpsToPercent, formatUnits, shortAddress, tierLabel } from "@plimsoll/sdk";
 import {
+  CopyButton,
   Gauge,
   Skeleton,
   StatusPill,
@@ -104,7 +105,8 @@ function ShareContent() {
               rel="noreferrer"
             >
               {shortAddress(asset.issuer, 6)}
-            </a>
+            </a>{" "}
+            <CopyButton value={asset.issuer} label="issuer address" variant="icon" />
             {asset.toml?.home_domain ? <> · {asset.toml.home_domain}</> : null}
             {asset.toml?.org_name ? <> · {asset.toml.org_name}</> : null}
           </div>

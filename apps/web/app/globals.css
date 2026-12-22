@@ -1375,6 +1375,19 @@ pre {
   border-radius: 6px;
   min-height: 1em;
 }
+.page-transition {
+  animation: page-enter 180ms ease-out both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 @keyframes shimmer {
   from {
     background-position: 200% 0;
@@ -1384,7 +1397,8 @@ pre {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .skeleton {
+  .skeleton,
+  .page-transition {
     animation: none;
   }
 }
@@ -1711,6 +1725,42 @@ button.filter-toggle {
 .dispute-toast > .notice {
   pointer-events: auto;
   box-shadow: var(--shadow-toast);
+}
+
+/* back-to-top button (components/BackToTop.tsx) */
+.back-to-top {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  font-size: 0.85rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+}
+.back-to-top:hover {
+  border-color: var(--ink-3);
+}
+@media (max-width: 480px) {
+  .back-to-top {
+    right: var(--space-3);
+    bottom: var(--space-3);
+  }
+}
+@media print {
+  .back-to-top {
+    display: none !important;
+  }
 }
 
 /* reporter directory filters */
