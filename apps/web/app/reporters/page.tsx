@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ago, shortAddress, type IndexerReporter } from "@plimsoll/sdk";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { CsvExportButton } from "@/components/CsvExportButton";
 import { Skeleton, nowSecs } from "@/components/ui";
 import { EXTERNAL_REL, config, explorer } from "@/lib/config";
 import { indexer, loadReporters } from "@/lib/data";
@@ -36,6 +37,10 @@ function formatStake(stroops: string | undefined): string {
   if (stroops === undefined) return "—";
   const n = Number(BigInt(stroops)) / 1e7;
   return `${n.toLocaleString(undefined, { maximumFractionDigits: 2 })} XLM`;
+}
+
+function reporterName(r: IndexerReporter): string {
+  return r.name || shortAddress(r.address, 6);
 }
 
 function SortTh({
@@ -408,18 +413,42 @@ export default function ReportersPage() {
         </div>
       ) : null}
 
-      {groups.map((group) => (
-        <section key={group.role} className="mt" aria-labelledby={`role-${group.role}`}>
-          <div className="spread">
-            <h2 id={`role-${group.role}`} style={{ margin: 0 }}>
-              {group.heading}
-            </h2>
-            <span className="sub">{group.reporters.length} registered</span>
-          </div>
-          <p className="sub">{group.description}</p>
-          <ReporterTable group={group} now={now} />
-        </section>
-      ))}
+      {groups.map((group) => {
+        const rows = group.reporters.map((r) => {
+          const at = updatedAt(r.updated_at);
+          return {
+            role: group.heading,
+            name: reporterName(r),
+            address: r.address,
+            stake: formatStake(r.stake),
+            reports: r.reports !== undefined ? r.reports.toLocaleString() : "—",
+            disputes: r.disputes !== undefined ? r.disputes.toLocaleString() : "—",
+            reputation: reputationText(r),
+            lastUpdate: at ? new Date(at.epoch * 1000).toISOString().slice(0, 10) : "—",
+          };
+        });
+        return (
+          <section key={group.role} className="mt" aria-labelledby={`role-${group.role}`}>
+            <div className="spread">
+              <div>
+                <h2 id={`role-${group.role}`} style={{ margin: 0 }}>
+                  {group.heading}
+                </h2>
+              </div>
+              <div className="row" style={{ gap: 8 }}>
+                <CsvExportButton
+                  rows={rows}
+                  filename={`plimsoll-reporters-${group.role}`}
+                  label="Export CSV"
+                />
+              </div>
+              <span className="sub">{group.reporters.length} registered</span>
+            </div>
+            <p className="sub">{group.description}</p>
+            <ReporterTable group={group} now={now} />
+          </section>
+        );
+      })}
     </>
   );
 }
