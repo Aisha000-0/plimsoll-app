@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ago, formatUnits, shortAddress } from "@plimsoll/sdk";
 import type { AssetView } from "@/lib/data";
-import { Gauge, StatusPill, TierPill, ratioText, statusOf } from "./ui";
+import { Gauge, StatusDot, StatusPill, TierPill, ratioText, statusOf } from "./ui";
 import { QuickActionsMenu } from "./QuickActionsMenu";
 
 export interface AssetSelection {
@@ -53,6 +53,7 @@ export function AssetCard({
         </div>
       </Link>
       <div className="asset-card-status">
+        <StatusDot status={status} />
         <StatusPill status={status} />
       </div>
     </div>

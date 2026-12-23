@@ -29,6 +29,7 @@ import {
   HashVerificationStatus,
   Skeleton,
   Stat,
+  StatusDot,
   StatusPill,
   TierLegend,
   TierPill,
@@ -343,6 +344,7 @@ function AssetContent({ query }: { query: ReturnType<typeof assetFromSearch> }) 
             onRefresh={refresh}
           />
           <div className="row">
+            <StatusDot status={status} />
             <StatusPill status={status} />
             {c ? <TierPill tier={c.tier} /> : null}
             <Link
