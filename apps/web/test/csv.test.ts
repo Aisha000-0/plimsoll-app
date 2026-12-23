@@ -15,12 +15,12 @@ describe("escapeCsvField", () => {
 
   it("wraps values containing commas, quotes or newlines in quotes", () => {
     expect(escapeCsvField("a,b")).toBe('"a,b"');
-    expect(escapeCsvField('say "hi"')).toBe('"say ""hi""');
+    expect(escapeCsvField('say "hi"')).toBe('"say ""hi"""');
     expect(escapeCsvField("line1\nline2")).toBe('"line1\nline2"');
   });
 
   it("doubles embedded quotes inside a wrapped field", () => {
-    expect(escapeCsvField('he said "ok"')).toBe('"he said ""ok""');
+    expect(escapeCsvField('he said "ok"')).toBe('"he said ""ok"""');
   });
 });
 
@@ -35,7 +35,7 @@ describe("toCsvString", () => {
       { tier: "Issuer-signed", amount: "2,000", bps: "204.00%" },
     ];
     expect(toCsvString(rows)).toBe(
-      "tier,amount,bps\r\nTranscribed,1,000,102.00%\r\nIssuer-signed,2,000,204.00%",
+      'tier,amount,bps\r\nTranscribed,"1,000",102.00%\r\nIssuer-signed,"2,000",204.00%',
     );
   });
 
