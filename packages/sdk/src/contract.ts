@@ -329,7 +329,10 @@ export abstract class ContractClient {
   }
 
   /** Dry-run a bare operation. Alias of `simulate(operation, opts)`. */
-  simulateOperation(operation: xdr.Operation, opts: SimulateOptions = {}): Promise<SimulationResult> {
+  simulateOperation(
+    operation: xdr.Operation,
+    opts: SimulateOptions = {},
+  ): Promise<SimulationResult> {
     return this.simulate(operation, opts);
   }
 

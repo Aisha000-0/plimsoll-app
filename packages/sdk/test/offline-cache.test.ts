@@ -18,7 +18,9 @@ const coverage: Coverage = {
   reportAsOf: 90,
 };
 
-const contractsWith = (coverageFn: PlimsollContracts["coverage"]): Pick<PlimsollContracts, "coverage"> => ({
+const contractsWith = (
+  coverageFn: PlimsollContracts["coverage"],
+): Pick<PlimsollContracts, "coverage"> => ({
   coverage: coverageFn,
 });
 
@@ -81,9 +83,11 @@ describe("OfflineCoverageCache", () => {
 
   it("rethrows the live error when nothing is cached", async () => {
     const cache = new OfflineCoverageCache(
-      contractsWith(vi.fn(async () => {
-        throw new Error("offline");
-      })),
+      contractsWith(
+        vi.fn(async () => {
+          throw new Error("offline");
+        }),
+      ),
       { storage: new MemoryStore() },
     );
     await expect(cache.coverage("CMISSING")).rejects.toThrow("offline");
@@ -139,7 +143,9 @@ describe("OfflineCoverageCache", () => {
 
   it("supports delete and clear", async () => {
     const store = new MemoryStore();
-    const cache = new OfflineCoverageCache(contractsWith(vi.fn(async () => coverage)), { storage: store });
+    const cache = new OfflineCoverageCache(contractsWith(vi.fn(async () => coverage)), {
+      storage: store,
+    });
     await cache.coverage("CSAC");
     await cache.delete("CSAC");
     await expect(cache.cached("CSAC")).resolves.toBeNull();

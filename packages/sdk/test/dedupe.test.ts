@@ -65,7 +65,17 @@ describe("IndexerClient request deduplication", () => {
     });
     const f = vi.fn(async () => {
       await gate;
-      return json({ sac: "CAAA", code: "A", issuer: "G", listed_ledger: 1, listed_at: "", toml: null, supply: null, reports: {}, coverage: null });
+      return json({
+        sac: "CAAA",
+        code: "A",
+        issuer: "G",
+        listed_ledger: 1,
+        listed_at: "",
+        toml: null,
+        supply: null,
+        reports: {},
+        coverage: null,
+      });
     });
     const c = new IndexerClient("http://x", f as unknown as typeof fetch);
     const p1 = c.getAsset("CAAA");
@@ -79,9 +89,17 @@ describe("IndexerClient request deduplication", () => {
 
   it("does not merge different query paths", async () => {
     const f = vi.fn(async (url: unknown) =>
-      json(url === "http://x/v1/network"
-        ? { network_passphrase: "p", rpc_url: "r", horizon_url: "h", coverage_ledger_id: "c", reporter_registry_id: "r" }
-        : { status: "ok" }),
+      json(
+        url === "http://x/v1/network"
+          ? {
+              network_passphrase: "p",
+              rpc_url: "r",
+              horizon_url: "h",
+              coverage_ledger_id: "c",
+              reporter_registry_id: "r",
+            }
+          : { status: "ok" },
+      ),
     );
     const c = new IndexerClient("http://x", f as unknown as typeof fetch);
     await Promise.all([c.network(), c.health()]);
@@ -178,16 +196,14 @@ describe("PlimsollContracts read deduplication", () => {
     const config = { ...TESTNET, rpcUrl: "http://127.0.0.1:9" };
     const sac = TESTNET.assets.PUSD!.sac;
     const client = new PlimsollContracts(config);
-    const sim = vi
-      .spyOn(client.server, "simulateTransaction")
-      .mockResolvedValue({
-        _parsed: true,
-        id: "1",
-        latestLedger: 1,
-        events: [],
-        transactionData: {},
-        minResourceFee: "100",
-      } as unknown as rpc.Api.SimulateTransactionResponse);
+    const sim = vi.spyOn(client.server, "simulateTransaction").mockResolvedValue({
+      _parsed: true,
+      id: "1",
+      latestLedger: 1,
+      events: [],
+      transactionData: {},
+      minResourceFee: "100",
+    } as unknown as rpc.Api.SimulateTransactionResponse);
     await Promise.all([
       client.coverage(sac, Tier.Transcribed),
       client.coverage(sac, Tier.AuditorSigned),

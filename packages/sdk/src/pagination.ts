@@ -80,12 +80,9 @@ export async function collectReporterReports(
   fetchPage: (before: number | undefined) => Promise<ReporterReportsPage>,
   options: CollectPagesOptions = {},
 ): Promise<CollectedReporterReports> {
-  const result = await collectPages<IndexerReporterReport>(
-    async (before) => {
-      const page = await fetchPage(before);
-      return { items: page.reports, nextCursor: page.nextBefore };
-    },
-    options,
-  );
+  const result = await collectPages<IndexerReporterReport>(async (before) => {
+    const page = await fetchPage(before);
+    return { items: page.reports, nextCursor: page.nextBefore };
+  }, options);
   return { reports: result.items, complete: result.complete };
 }

@@ -8,7 +8,10 @@ import {
 } from "../src/index";
 
 const json = (body: unknown) =>
-  new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
+  new Response(JSON.stringify(body), {
+    status: 200,
+    headers: { "Content-Type": "application/json" },
+  });
 
 const REPORT = {
   sac: "CA",
@@ -56,8 +59,9 @@ describe("collectPages", () => {
   });
 
   it("rejects an invalid maxPages", async () => {
-    await expect(collectPages(async () => ({ items: [], nextCursor: null }), { maxPages: 0 }))
-      .rejects.toThrow(/positive integer/);
+    await expect(
+      collectPages(async () => ({ items: [], nextCursor: null }), { maxPages: 0 }),
+    ).rejects.toThrow(/positive integer/);
   });
 
   it("exports a default page cap", () => {
