@@ -167,17 +167,10 @@ function ShareContent() {
         <Link href={`/asset/?sac=${encodeURIComponent(sac)}`} className="button secondary">
           Full asset page →
         </Link>
-        <button
-          type="button"
-          className="button secondary"
-          onClick={() => {
-            if (typeof navigator !== "undefined" && navigator.clipboard) {
-              void navigator.clipboard.writeText(window.location.href);
-            }
-          }}
-        >
-          Copy link
-        </button>
+        <CopyButton
+          value={typeof window === "undefined" ? "" : window.location.href}
+          label="share link"
+        />
       </div>
 
       <p className="sub mt" style={{ fontSize: "0.82rem" }}>
