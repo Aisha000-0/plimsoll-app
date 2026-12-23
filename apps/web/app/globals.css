@@ -551,6 +551,49 @@ main {
   max-width: 100%;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
 }
+.virtualized-scroll {
+  max-height: min(70vh, 640px);
+  min-height: 320px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.virtualized-assets {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.virtualized-asset-space {
+  position: relative;
+}
+.virtualized-asset-row {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  gap: var(--space-4);
+  height: 304px;
+  padding: 0 var(--space-4) var(--space-4);
+}
+.virtualized-asset-cell,
+.virtualized-asset-cell > .card,
+.virtualized-asset-cell > .asset-slot {
+  height: 100%;
+  min-width: 0;
+}
+.virtualized-asset-cell > .asset-slot {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.virtualized-asset-cell .asset-card {
+  height: 100%;
+}
+.virtualized-table {
+  scroll-behavior: auto;
+}
+.virtualized-reporter-row {
+  height: 56px;
+}
+.virtualized-reporter-row > td {
+  white-space: nowrap;
+}
 .grid > *,
 .grid-3 > *,
 .stats > * {
