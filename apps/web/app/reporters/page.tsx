@@ -116,28 +116,34 @@ function ReporterTable({ group, now }: { group: ReporterGroup; now: number }) {
       a.address.localeCompare(b.address) * sign
     );
   });
-  const virtual = useVirtualWindow(rows.length, 56);
+  const {
+    ref: virtualRef,
+    range: virtualRange,
+    onScroll: virtualOnScroll,
+    onFocusCapture: virtualOnFocusCapture,
+    onBlurCapture: virtualOnBlurCapture,
+  } = useVirtualWindow(rows.length, 56);
   const windowed = rows.length > 80;
-  const first = windowed ? virtual.range.start : 0;
-  const last = windowed ? virtual.range.end : rows.length;
+  const first = windowed ? virtualRange.start : 0;
+  const last = windowed ? virtualRange.end : rows.length;
   const visibleRows = rows.slice(first, last);
   const columns = hasExtended ? 7 : 3;
 
   return (
     <div
-      ref={virtual.ref}
+      ref={virtualRef}
       className={`table-wrap${windowed ? " virtualized-scroll virtualized-table" : ""}`}
-      onScroll={windowed ? virtual.onScroll : undefined}
+      onScroll={windowed ? virtualOnScroll : undefined}
       onFocusCapture={
         windowed
           ? (event) => {
               if (event.target instanceof Element && event.target.closest("tbody")) {
-                virtual.onFocusCapture();
+                virtualOnFocusCapture();
               }
             }
           : undefined
       }
-      onBlurCapture={windowed ? virtual.onBlurCapture : undefined}
+      onBlurCapture={windowed ? virtualOnBlurCapture : undefined}
     >
       <table aria-rowcount={windowed ? rows.length + 1 : undefined}>
         <caption className="sr-only">
@@ -194,9 +200,9 @@ function ReporterTable({ group, now }: { group: ReporterGroup; now: number }) {
           </tr>
         </thead>
         <tbody>
-          {windowed && virtual.range.top > 0 ? (
+          {windowed && virtualRange.top > 0 ? (
             <tr aria-hidden="true">
-              <td colSpan={columns} style={{ height: virtual.range.top, padding: 0, border: 0 }} />
+              <td colSpan={columns} style={{ height: virtualRange.top, padding: 0, border: 0 }} />
             </tr>
           ) : null}
           {visibleRows.map((reporter, index) => {
@@ -250,11 +256,11 @@ function ReporterTable({ group, now }: { group: ReporterGroup; now: number }) {
               </tr>
             );
           })}
-          {windowed && virtual.range.bottom > 0 ? (
+          {windowed && virtualRange.bottom > 0 ? (
             <tr aria-hidden="true">
               <td
                 colSpan={columns}
-                style={{ height: virtual.range.bottom, padding: 0, border: 0 }}
+                style={{ height: virtualRange.bottom, padding: 0, border: 0 }}
               />
             </tr>
           ) : null}
