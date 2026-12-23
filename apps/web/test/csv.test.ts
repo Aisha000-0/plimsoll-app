@@ -14,7 +14,7 @@ describe("escapeCsvField", () => {
   });
 
   it("wraps values containing commas, quotes or newlines in quotes", () => {
-    expect(escapeCsvField('a,b')).toBe('"a,b"');
+    expect(escapeCsvField("a,b")).toBe('"a,b"');
     expect(escapeCsvField('say "hi"')).toBe('"say ""hi""');
     expect(escapeCsvField("line1\nline2")).toBe('"line1\nline2"');
   });
@@ -41,11 +41,9 @@ describe("toCsvString", () => {
 
   it("escapes fields within rows", () => {
     const rows: Array<{ name: string; note: string }> = [
-      { name: 'O\'Hara, Ltd.', note: 'said "hello"' },
+      { name: "O'Hara, Ltd.", note: 'said "hello"' },
     ];
-    expect(toCsvString(rows)).toBe(
-      'name,note\r\n"O\'Hara, Ltd.","said ""hello"""',
-    );
+    expect(toCsvString(rows)).toBe('name,note\r\n"O\'Hara, Ltd.","said ""hello"""');
   });
 
   it("uses the first row's keys as the header", () => {

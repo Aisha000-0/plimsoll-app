@@ -92,8 +92,7 @@ export function QuickActionsMenu({ sac, code, style }: QuickActionsMenuProps) {
           setOpen((o) => !o);
         }}
       >
-        ⋮
-        <span className="sr-only">Quick actions</span>
+        ⋮<span className="sr-only">Quick actions</span>
       </button>
       {open ? (
         <div
@@ -102,10 +101,20 @@ export function QuickActionsMenu({ sac, code, style }: QuickActionsMenuProps) {
           role="menu"
           style={{ position: "absolute" }}
         >
-          <button type="button" role="menuitem" className="quick-actions-item" onClick={handleReport}>
+          <button
+            type="button"
+            role="menuitem"
+            className="quick-actions-item"
+            onClick={handleReport}
+          >
             Report a reserve
           </button>
-          <button type="button" role="menuitem" className="quick-actions-item" onClick={handleDispute}>
+          <button
+            type="button"
+            role="menuitem"
+            className="quick-actions-item"
+            onClick={handleDispute}
+          >
             Dispute a report
           </button>
           <button

@@ -28,11 +28,7 @@ export function toCsvString<Row extends CsvRow>(rows: Row[]): string {
   const headers = Object.keys(first);
   const lines = [headers.map(escapeCsvField).join(",")];
   for (const row of rows) {
-    lines.push(
-      headers
-        .map((key) => escapeCsvField(row[key]))
-        .join(","),
-    );
+    lines.push(headers.map((key) => escapeCsvField(row[key])).join(","));
   }
   return lines.join("\r\n");
 }

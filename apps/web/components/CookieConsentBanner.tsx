@@ -72,20 +72,17 @@ export function CookieConsentBanner() {
     setOpen(!hasConsented());
   }, []);
 
-  const save = useCallback(
-    (analytics: boolean) => {
-      const consent: CookieConsent = {
-        necessary: true,
-        analytics,
-        version: CONSENT_VERSION,
-        updatedAt: Date.now(),
-      };
-      if (writeCookieConsent(consent)) {
-        setOpen(false);
-      }
-    },
-    [],
-  );
+  const save = useCallback((analytics: boolean) => {
+    const consent: CookieConsent = {
+      necessary: true,
+      analytics,
+      version: CONSENT_VERSION,
+      updatedAt: Date.now(),
+    };
+    if (writeCookieConsent(consent)) {
+      setOpen(false);
+    }
+  }, []);
 
   if (open === false) return null;
 
@@ -105,11 +102,10 @@ export function CookieConsentBanner() {
             Cookies and similar technologies
           </h2>
           <p id="cookie-banner-desc" className="cookie-banner-desc">
-            Plimsoll uses essential cookies to keep the site working and
-            remember your settings. With your consent, we may also use
-            analytics cookies to understand how the site is used and improve
-            it. You can accept all cookies or reject optional ones below;
-            essential cookies cannot be disabled.
+            Plimsoll uses essential cookies to keep the site working and remember your settings.
+            With your consent, we may also use analytics cookies to understand how the site is used
+            and improve it. You can accept all cookies or reject optional ones below; essential
+            cookies cannot be disabled.
           </p>
         </div>
         <div className="cookie-banner-actions">
